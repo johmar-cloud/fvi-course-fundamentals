@@ -1,0 +1,48 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Node (in case you ever add tooling)
+node_modules/
+package-lock.json
+
+# Python (in case you serve locally via python -m http.server)
+__pycache__/
+*.pyc
+
+# Build / temp
+dist/
+build/
+tmp/
+.cache/
+
+# Audio working files (keep only the final mp3s in /audio)
+*.wav
+*.aif
+*.aiff
+*.flac
+audio/raw/
+audio/working/
+
+# Local environment
+.env
+.env.local

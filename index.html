@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Flow Value Investing Course</title>
+<meta name="description" content="A guided course on the Flow Value Investing framework — find value gaps and execute with options." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+:root {
+  --navy: #0e1a2c;
+  --navy-dark: #07101e;
+  --navy-light: #1c2940;
+  --cream: #f5efe1;
+  --cream-soft: #fbf8f1;
+  --paper: #ffffff;
+  --gold: #b8853a;
+  --gold-light: #d4a543;
+  --ink: #1a1f2e;
+  --ink-soft: #404656;
+  --muted: #8b8378;
+  --line: #d9d2c0;
+  --line-soft: #ebe5d3;
+  --positive: #3d6b4a;
+  --positive-light: #e7efe7;
+  --negative: #a8512e;
+  --negative-light: #f4e7df;
+  --neutral: #6b7280;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--cream-soft);
+  color: var(--ink);
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, .serif {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.mono { font-family: 'IBM Plex Mono', monospace; }
+
+.eyebrow {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.chapter-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 2.5rem 1.75rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--navy-dark);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(245, 239, 225, 0.1);
+}
+.sidebar-brand .logo {
+  width: 36px;
+  height: 36px;
+  background: var(--cream);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 2px;
+}
+.sidebar-brand h2 {
+  color: var(--cream);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.sidebar-brand small {
+  display: block;
+  color: var(--gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav-section-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-list { list-style: none; margin-bottom: 1.5rem; }
+.nav-list li { margin-bottom: 0.15rem; }
+.nav-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  text-decoration: none;
+  color: rgba(245, 239, 225, 0.75);
+  font-size: 0.88rem;
+  border-radius: 2px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav-list a:hover { color: var(--cream); background: rgba(245, 239, 225, 0.05); }
+.nav-list a.active {
+  color: var(--cream);
+  border-left-color: var(--gold);
+  background: rgba(184, 133, 58, 0.08);
+}
+.nav-list a .nav-idx {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.progress-bar {
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 239, 225, 0.1);
+}
+.progress-bar-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.progress-track {
+  height: 2px;
+  background: rgba(245, 239, 225, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* Main content */
+.main {
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.content-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 5rem 3.5rem;
+}
+
+/* Hero */
+.hero {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 7rem 3.5rem 6rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(184, 133, 58, 0.04) 100%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero h1 {
+  color: var(--cream);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 1rem 0 1.5rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 400;
+}
+.hero .gold-line {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 2rem;
+}
+.hero .lede {
+  font-size: 1.15rem;
+  color: rgba(245, 239, 225, 0.85);
+  max-width: 620px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.hero .meta {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 239, 225, 0.15);
+  font-size: 0.85rem;
+  color: rgba(245, 239, 225, 0.7);
+}
+.hero .meta strong { display: block; color: var(--cream); font-weight: 500; margin-bottom: 2px; }
+
+/* Section / Chapter */
+.chapter {
+  padding: 6rem 0 4rem;
+  border-top: 1px solid var(--line-soft);
+}
+.chapter:first-of-type { border-top: none; padding-top: 0; }
+
+.chapter-header { margin-bottom: 3.5rem; }
+.chapter-header .label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.chapter-header .num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.chapter-header .label-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.chapter-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+.chapter-header .lede {
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+  max-width: 680px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h3.section-title {
+  font-size: 1.7rem;
+  margin: 3.5rem 0 1.2rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+h4.sub-title {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.9rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.005em;
+}
+
+p { margin-bottom: 1.1rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
+p strong { color: var(--ink); font-weight: 600; }
+em { font-style: italic; }
+
+ul.bullets, ol.bullets { padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+ul.bullets li, ol.bullets li { color: var(--ink-soft); margin-bottom: 0.5rem; line-height: 1.6; }
+ul.bullets li::marker { color: var(--gold); }
+
+blockquote.callout {
+  border-left: 3px solid var(--gold);
+  background: var(--cream);
+  padding: 1.4rem 1.6rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+blockquote.callout cite {
+  display: block;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.8rem;
+}
+
+/* Audio component */
+.audio-block {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.2rem 1.4rem;
+  margin: 1.8rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.audio-play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.audio-play:hover { background: var(--gold); }
+.audio-play svg { width: 14px; height: 14px; }
+.audio-meta { flex: 1; }
+.audio-meta .audio-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.audio-meta .audio-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--navy);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.audio-meta .audio-duration {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-top: 2px;
+}
+audio { display: none; }
+
+/* Framework diagram (5 steps) */
+.framework {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2.5rem;
+  margin: 2.5rem 0;
+}
+.framework-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  position: relative;
+}
+.framework-step {
+  position: relative;
+  padding: 1.4rem 1rem;
+  text-align: center;
+  border-top: 2px solid var(--line);
+  transition: all 0.3s;
+}
+.framework-step.active { border-top-color: var(--gold); }
+.framework-step .step-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+.framework-step h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.framework-step p {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.4rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--gold); }
+.card .card-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+.card h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+}
+.card p {
+  font-size: 0.88rem;
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Big stat */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stat { text-align: left; }
+.stat .stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat .stat-num.gold { color: var(--gold); }
+.stat .stat-num.positive { color: var(--positive); }
+.stat .stat-num.negative { color: var(--negative); }
+.stat .stat-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* Value chain (interactive) */
+.value-chain {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  margin: 2rem 0;
+}
+.value-chain-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--navy);
+}
+.value-chain-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+.value-chain-flow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.vc-step {
+  position: relative;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1.2rem 0.8rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.vc-step:hover, .vc-step.active {
+  border-color: var(--gold);
+  background: var(--paper);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(14, 26, 44, 0.08);
+}
+.vc-step .vc-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+.vc-step h6 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+.vc-step .vc-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: auto;
+}
+.vc-step .vc-value-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.vc-detail {
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  padding: 1.2rem 1.5rem;
+  border-radius: 0 3px 3px 0;
+  min-height: 100px;
+}
+.vc-detail h6 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+.vc-detail .vc-companies {
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+.vc-detail p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.data-table th {
+  background: var(--cream);
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.data-table td {
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-soft);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--cream-soft); }
+.data-table .mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.88rem; }
+.data-table .positive { color: var(--positive); font-weight: 500; }
+.data-table .negative { color: var(--negative); font-weight: 500; }
+
+/* ROIC viz */
+.roic-viz {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+.roic-scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.roic-scenario {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1.3rem;
+  text-align: center;
+}
+.roic-scenario.destroy { border-top: 3px solid var(--negative); }
+.roic-scenario.neutral { border-top: 3px solid var(--muted); }
+.roic-scenario.create { border-top: 3px solid var(--positive); }
+.roic-scenario .roic-cf {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.roic-scenario .roic-result {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.roic-scenario.destroy .roic-result { color: var(--negative); }
+.roic-scenario.neutral .roic-result { color: var(--muted); }
+.roic-scenario.create .roic-result { color: var(--positive); }
+.roic-scenario .roic-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* SOTP Waterfall */
+.sotp-block {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2.2rem 2rem;
+  margin: 2rem 0;
+}
+.sotp-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.sotp-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.sotp-chart-wrap { position: relative; height: 360px; margin: 1rem 0; }
+
+/* Reverse DCF interactive */
+.dcf-tool {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2.2rem 2rem;
+  margin: 2rem 0;
+}
+.dcf-tool-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.dcf-tool-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 1.8rem;
+}
+.dcf-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.dcf-input { }
+.dcf-input label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+.dcf-input .val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.dcf-slider-wrap {
+  margin: 1.5rem 0;
+}
+.dcf-slider-wrap label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+.dcf-slider-wrap label .slider-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.2rem;
+  color: var(--navy);
+  text-transform: none;
+  letter-spacing: 0;
+}
+input[type="range"] {
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(184, 133, 58, 0.4);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+.dcf-output {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+}
+.dcf-output-item {
+  text-align: center;
+  padding: 1.2rem;
+  background: var(--cream);
+  border-radius: 3px;
+}
+.dcf-output-item .label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.dcf-output-item .value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+}
+.dcf-output-item .delta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+.dcf-output-item .delta.positive { color: var(--positive); }
+.dcf-output-item .delta.negative { color: var(--negative); }
+
+.gauge-wrap {
+  position: relative;
+  height: 80px;
+  margin: 2rem 0 1rem;
+  background: linear-gradient(90deg,
+    var(--positive-light) 0%,
+    var(--positive-light) 35%,
+    #fbf3e3 35%,
+    #fbf3e3 65%,
+    var(--negative-light) 65%,
+    var(--negative-light) 100%);
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.gauge-labels {
+  position: absolute;
+  bottom: -22px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.gauge-pointer {
+  position: absolute;
+  top: -8px;
+  width: 2px;
+  height: calc(100% + 16px);
+  background: var(--navy);
+  transition: left 0.3s;
+}
+.gauge-pointer::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--navy);
+  transform: rotate(45deg);
+}
+.gauge-tip {
+  position: absolute;
+  bottom: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--navy);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.gauge-zones {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.gauge-zones span { padding: 0 1rem; }
+.gauge-zones .z-pos { color: var(--positive); }
+.gauge-zones .z-fair { color: #a07514; }
+.gauge-zones .z-neg { color: var(--negative); }
+
+/* Options payoff diagrams */
+.options-tool {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2.2rem 2rem;
+  margin: 2rem 0;
+}
+.options-tool-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.options-tool-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.options-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.options-chart-wrap { height: 340px; position: relative; }
+.options-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+}
+.opt-summary-item { text-align: center; }
+.opt-summary-item .opt-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.opt-summary-item .opt-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.05rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+.opt-summary-item .opt-value.positive { color: var(--positive); }
+.opt-summary-item .opt-value.negative { color: var(--negative); }
+
+/* Trade Lifecycle */
+.lifecycle {
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2.2rem 2rem;
+  margin: 2rem 0 2.5rem;
+}
+.lifecycle-header {
+  margin-bottom: 1.8rem;
+}
+.lifecycle-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.lifecycle-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.lifecycle-timeline {
+  display: grid;
+  grid-template-columns: 1fr 0.4fr 1fr 0.4fr 1fr;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+}
+.lifecycle-step {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1.1rem 1rem;
+  text-align: center;
+  position: relative;
+}
+.lifecycle-step.is-exit {
+  border-color: var(--positive);
+  background: var(--positive-light);
+}
+.step-day {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.step-label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+.lifecycle-step.is-exit .step-label {
+  color: var(--positive);
+}
+.step-stock {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.step-spread {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.lifecycle-connector {
+  border-top: 1px dashed var(--line);
+  margin-top: 2.2rem;
+  position: relative;
+}
+.lifecycle-connector::after {
+  content: '→';
+  position: absolute;
+  right: -6px;
+  top: -14px;
+  color: var(--gold);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.1rem;
+}
+.lifecycle-outcome {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+}
+.outcome-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--line-soft);
+}
+.outcome-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.outcome-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.outcome-value.positive { color: var(--positive); }
+.outcome-note {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Timing indicators */
+.timing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.timing-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.6rem;
+  position: relative;
+}
+.timing-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--gold);
+}
+.timing-card h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0.8rem 0 0.6rem;
+}
+.timing-card .timing-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+.timing-card p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.timing-card .timing-list {
+  list-style: none;
+  margin-top: 0.8rem;
+}
+.timing-card .timing-list li {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.timing-card .timing-list li:last-child { border-bottom: none; }
+.timing-card .timing-list li .key { font-family: 'IBM Plex Mono', monospace; color: var(--navy); font-weight: 500; }
+
+/* Case study box */
+.case-study {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 2.5rem;
+  border-radius: 4px;
+  margin: 3rem 0;
+  position: relative;
+}
+.case-study::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: -1px;
+  width: 4px;
+  height: 60px;
+  background: var(--gold);
+}
+.case-study .case-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+.case-study h4 {
+  color: var(--cream);
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.case-study p {
+  color: rgba(245, 239, 225, 0.85);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.case-study .case-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 239, 225, 0.15);
+}
+.case-study .case-stat .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 500;
+  line-height: 1;
+}
+.case-study .case-stat .lbl {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 225, 0.7);
+  margin-top: 0.4rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--navy);
+  color: rgba(245, 239, 225, 0.7);
+  padding: 4rem 3.5rem 3rem;
+  margin-top: 4rem;
+  font-size: 0.85rem;
+}
+.footer-inner {
+  max-width: 880px;
+  margin: 0 auto;
+}
+.footer .gold-line {
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 2rem;
+}
+.footer h4 {
+  color: var(--cream);
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.footer-links {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 239, 225, 0.1);
+  flex-wrap: wrap;
+}
+.footer-links a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+.footer-links a:hover { color: var(--cream); }
+.footer-disclaimer {
+  font-size: 0.75rem;
+  color: rgba(245, 239, 225, 0.5);
+  margin-top: 1.5rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; top: 0; left: -280px; transition: left 0.3s; z-index: 100; box-shadow: 8px 0 30px rgba(0,0,0,0.2); }
+  .sidebar.open { left: 0; }
+  .mobile-nav-toggle { display: flex; }
+  .content-wrap, .hero, .footer { padding-left: 2rem; padding-right: 2rem; }
+  .framework-grid { grid-template-columns: repeat(2, 1fr); }
+  .value-chain-flow { grid-template-columns: repeat(3, 1fr); }
+  .dcf-inputs, .options-controls { grid-template-columns: 1fr; }
+  .timing-grid { grid-template-columns: 1fr; }
+  .roic-scenarios { grid-template-columns: 1fr; }
+  .options-summary { grid-template-columns: repeat(2, 1fr); }
+  .lifecycle-timeline { grid-template-columns: 1fr; gap: 0.4rem; }
+  .lifecycle-connector { display: none; }
+  .lifecycle-outcome { grid-template-columns: 1fr; gap: 1rem; }
+  .outcome-block { padding-right: 0; padding-bottom: 1rem; border-right: none; border-bottom: 1px solid var(--line-soft); }
+}
+.mobile-nav-toggle {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 101;
+  background: var(--navy);
+  color: var(--cream);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { opacity: 0; }
+.fade-in.visible { animation: fadeUp 0.7s ease forwards; }
+
+.note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 1rem 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
+</style>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">F</div>
+      <div>
+        <h2>Flow Value Investing</h2>
+        <small>The Course</small>
+      </div>
+    </div>
+
+    <div class="nav-section-title">Chapters</div>
+    <ul class="nav-list" id="chapter-nav">
+      <li><a href="#welcome" data-section="welcome"><span class="nav-idx">00</span> Welcome</a></li>
+      <li><a href="#market" data-section="market"><span class="nav-idx">01</span> Market &amp; Industry</a></li>
+      <li><a href="#fundamental" data-section="fundamental"><span class="nav-idx">02</span> Fundamental Analysis</a></li>
+      <li><a href="#valuation" data-section="valuation"><span class="nav-idx">03</span> Valuation</a></li>
+      <li><a href="#timing" data-section="timing"><span class="nav-idx">04</span> Value Gaps &amp; Timing</a></li>
+      <li><a href="#options" data-section="options"><span class="nav-idx">05</span> Options Strategies</a></li>
+      <li><a href="#wrap" data-section="wrap"><span class="nav-idx">06</span> Putting It Together</a></li>
+    </ul>
+
+    <div class="progress-bar">
+      <div class="progress-bar-label">Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero" id="welcome">
+      <div class="hero-inner">
+        <div class="eyebrow">A Flow Value Investing Course · Free for subscribers</div>
+        <h1>Find the <em>gap.</em><br>Time the trade.<br>Execute clean.</h1>
+        <div class="gold-line"></div>
+        <p class="lede">A practical course on the framework I use to find mispriced businesses and capture them with options. Built from real trades. No prior finance background required.</p>
+        <div class="meta">
+          <div><strong>~60 min</strong>Self-paced</div>
+          <div><strong>7 chapters</strong>Interactive</div>
+          <div><strong>Real cases</strong>DELL · ONON · DECK · Semis</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-wrap">
+
+      <!-- CHAPTER 00: WELCOME -->
+      <section class="chapter" id="welcome-content">
+        <div class="chapter-header">
+          <div class="label">
+            <span class="num">00</span>
+            <span class="label-line"></span>
+          </div>
+          <h2>What is Flow Value Investing</h2>
+          <p class="lede">Most retail investors lose on options because their thesis is right but their execution is sloppy. Most fundamental investors lose returns because they buy at the wrong time. Flow Value Investing fuses both: deep fundamental analysis to find the gap between price and value, careful timing to enter on a healthy setup, and options spreads to capture it with capped, defined risk.</p>
+        </div>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-00')" aria-label="Play introduction">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Listen · Introduction</div>
+            <div class="audio-title">The Flow Value Investing approach in 90 seconds</div>
+            <div class="audio-duration">~1:30</div>
+          </div>
+          <audio id="audio-00" src="audio/00-intro.mp3" preload="none"></audio>
+        </div>
+
+        <h3 class="section-title">The framework in five steps</h3>
+        <p>The framework runs left to right. Each step has its own job and a clear gate before moving to the next. Skip a step and the trade goes wrong. Do them in order and you compound a real edge.</p>
+
+        <div class="framework">
+          <div class="framework-grid">
+            <div class="framework-step active">
+              <div class="step-num">STEP 01</div>
+              <h5>Market &amp; Industry</h5>
+              <p>What is the business, where does it sit in the value chain, who matters.</p>
+            </div>
+            <div class="framework-step active">
+              <div class="step-num">STEP 02</div>
+              <h5>Fundamentals</h5>
+              <p>Pick the right metrics for the business type. Compare with peers honestly.</p>
+            </div>
+            <div class="framework-step active">
+              <div class="step-num">STEP 03</div>
+              <h5>Valuation</h5>
+              <p>Multiples, sum of the parts, implied perpetual growth. Cross-check.</p>
+            </div>
+            <div class="framework-step active">
+              <div class="step-num">STEP 04</div>
+              <h5>Timing</h5>
+              <p>Momentum, sentiment, insider activity. Is the window open?</p>
+            </div>
+            <div class="framework-step active">
+              <div class="step-num">STEP 05</div>
+              <h5>Options</h5>
+              <p>Pick the right spread. Check liquidity, IV, delta. Execute clean.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Why this combination</h3>
+        <p>A <strong>value gap</strong> is the distance between what a business is worth and what the market is pricing. A <em>positive</em> gap means the business is cheap. A <em>negative</em> gap means it's expensive. Either way, the gap is the edge.</p>
+        <p>Buying or shorting the share captures the gap, but it ties up capital and exposes you to the full downside. Options spreads let you express the same view with a fraction of the capital and a maximum loss you set in advance. The two ideas reinforce each other. The fundamental work gives you conviction. The options structure gives you discipline.</p>
+
+        <blockquote class="callout">
+          Skin in the game. No hype. Clean execution.
+          <cite>Flow in Practice</cite>
+        </blockquote>
+
+        <h3 class="section-title">How to use this course</h3>
+        <p>Each chapter teaches one step of the framework and shows how I applied it on a real trade. The interactive elements let you play with the numbers yourself. Audio narration runs alongside the key concepts and case studies. You can move through it in one sitting or pause and come back.</p>
+
+      </section>
+
+      <!-- CHAPTER 01: MARKET & INDUSTRY -->
+      <section class="chapter" id="market">
+        <div class="chapter-header">
+          <div class="label">
+            <span class="num">01 · MARKET &amp; INDUSTRY</span>
+            <span class="label-line"></span>
+          </div>
+          <h2>Where does the value sit?</h2>
+          <p class="lede">Before any numbers, understand the business. What does it sell, to whom, where, and how. Then map the value chain it operates in. Value chains tell you who has pricing power, who's a price taker, and where the structural margins live.</p>
+        </div>
+
+        <h3 class="section-title">Ten questions to anchor</h3>
+        <p>Start every new name with these. If you can't answer them after thirty minutes of reading the 10-K and annual report, the business is unfamiliar enough that you should slow down.</p>
+
+        <div class="cards-grid">
+          <div class="card"><div class="card-eyebrow">01</div><h5>What &amp; to whom</h5><p>Value proposition, customer segments, distribution channels. The basics.</p></div>
+          <div class="card"><div class="card-eyebrow">02</div><h5>Demand drivers</h5><p>What macro or sector forces drive demand for these products and services.</p></div>
+          <div class="card"><div class="card-eyebrow">03</div><h5>Value chain map</h5><p>All the steps from raw input to end customer. Where is value created and captured.</p></div>
+          <div class="card"><div class="card-eyebrow">04</div><h5>Market size</h5><p>Addressable market and top players. A Marimekko chart shows it cleanly.</p></div>
+          <div class="card"><div class="card-eyebrow">05</div><h5>Disruption risk</h5><p>Technologies or business models that could reshape the market in three to five years.</p></div>
+          <div class="card"><div class="card-eyebrow">06</div><h5>Main competitors</h5><p>Who they are and how similar or different their operations look.</p></div>
+          <div class="card"><div class="card-eyebrow">07</div><h5>Product differentiation</h5><p>What does the company sell that competitors can't easily replicate.</p></div>
+          <div class="card"><div class="card-eyebrow">08</div><h5>Growth vs market</h5><p>Faster or slower than the underlying market. Direction matters more than the absolute number.</p></div>
+          <div class="card"><div class="card-eyebrow">09</div><h5>Moat type</h5><p>Brand, network, switching cost, scale, regulatory. Real or aspirational.</p></div>
+          <div class="card"><div class="card-eyebrow">10</div><h5>Trend in moat</h5><p>Strengthening, stable, or eroding. A weakening moat is a hidden bear thesis.</p></div>
+        </div>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-01')" aria-label="Play value chain audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Listen · The value chain concept</div>
+            <div class="audio-title">Why mapping the value chain is the most underrated step</div>
+            <div class="audio-duration">~2:00</div>
+          </div>
+          <audio id="audio-01" src="audio/01-value-chain.mp3" preload="none"></audio>
+        </div>
+
+        <h3 class="section-title">The value chain, made concrete</h3>
+        <p>A value chain is just the sequence of steps that turn raw inputs into a finished product sitting in a customer's hands. Each step adds value. Each step captures some of it as profit. The split between steps is rarely equal.</p>
+        <p>Some steps are commoditised and capture almost nothing. Others are bottlenecks where one or two players sit on most of the profit pool. If you know where the bottleneck is, you know where the durable margins live.</p>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-02')" aria-label="Play semiconductor case audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Case study · Semiconductors</div>
+            <div class="audio-title">Where the value sits in the chip industry</div>
+            <div class="audio-duration">~3:00</div>
+          </div>
+          <audio id="audio-02" src="audio/02-semiconductors.mp3" preload="none"></audio>
+        </div>
+
+        <h4 class="sub-title">Case study: the semiconductor value chain</h4>
+        <p>Semiconductors are a textbook case. Six broad steps. Hover or tap each step to see who plays there, what they do, and roughly how much of the industry's value pool the step captures.</p>
+
+        <div class="value-chain">
+          <div class="value-chain-title">Where the profit sits in semiconductors</div>
+          <div class="value-chain-sub">Illustrative value capture by step · figures are educational approximations</div>
+
+          <div class="value-chain-flow" id="vc-flow">
+            <div class="vc-step active" data-step="design">
+              <div class="vc-num">01</div>
+              <h6>Design / IP</h6>
+              <div class="vc-value">20%</div>
+              <div class="vc-value-label">Value capture</div>
+            </div>
+            <div class="vc-step" data-step="eda">
+              <div class="vc-num">02</div>
+              <h6>EDA Tools</h6>
+              <div class="vc-value">5%</div>
+              <div class="vc-value-label">Value capture</div>
+            </div>
+            <div class="vc-step" data-step="equipment">
+              <div class="vc-num">03</div>
+              <h6>Equipment</h6>
+              <div class="vc-value">25%</div>
+              <div class="vc-value-label">Value capture</div>
+            </div>
+            <div class="vc-step" data-step="materials">
+              <div class="vc-num">04</div>
+              <h6>Materials</h6>
+              <div class="vc-value">5%</div>
+              <div class="vc-value-label">Value capture</div>
+            </div>
+            <div class="vc-step" data-step="fab">
+              <div class="vc-num">05</div>
+              <h6>Foundry / Fab</h6>
+              <div class="vc-value">35%</div>
+              <div class="vc-value-label">Value capture</div>
+            </div>
+            <div class="vc-step" data-step="atp">
+              <div class="vc-num">06</div>
+              <h6>Assembly &amp; Test</h6>
+              <div class="vc-value">10%</div>
+              <div class="vc-value-label">Value capture</div>
+            </div>
+          </div>
+
+          <div class="vc-detail" id="vc-detail">
+            <h6>Design &amp; IP</h6>
+            <div class="vc-companies">ARM · Nvidia · AMD · Qualcomm · Broadcom · Synopsys (IP)</div>
+            <p>The architecture of the chip itself. Fabless designers and IP licensors. Very high gross margins, capital-light, but require enormous R&amp;D spend and engineering talent. ARM licenses an instruction set used by billions of devices. Nvidia designs GPUs that TSMC manufactures.</p>
+          </div>
+        </div>
+
+        <p class="note">Numbers are illustrative for teaching. Real value capture shifts year to year depending on cycle position, supply tightness, and tech transitions. The point is the shape, not the precision: design and fabrication dominate, with equipment as a structural bottleneck because only a handful of firms (ASML, Applied Materials, Lam, TEL, KLA) can supply the tools needed to manufacture at the leading edge.</p>
+
+        <h3 class="section-title">What this tells you about a name</h3>
+        <p>If a semiconductor name sits in <strong>foundry</strong> (TSMC), you're underwriting capacity, cycle position and yield ramps. If it sits in <strong>equipment</strong> (ASML), you're underwriting an oligopoly with extreme switching costs. If it sits in <strong>fabless design</strong> (Nvidia, AMD), you're underwriting product cycles, talent and competitive position.</p>
+        <p>The fundamentals you watch and the multiples that matter change completely depending on where in the chain the business sits. That's the lesson from this step. Get the position right before anything else.</p>
+
+      </section>
+
+      <!-- CHAPTER 02: FUNDAMENTAL -->
+      <section class="chapter" id="fundamental">
+        <div class="chapter-header">
+          <div class="label">
+            <span class="num">02 · FUNDAMENTAL ANALYSIS</span>
+            <span class="label-line"></span>
+          </div>
+          <h2>Pick the right metrics</h2>
+          <p class="lede">Most retail mistakes start here. Investors apply the same metrics to every business they look at. A capital-intensive industrial doesn't get measured the same way as a software firm or a project-based contractor. Use the wrong metric and you'll get the wrong answer with confidence.</p>
+        </div>
+
+        <h3 class="section-title">Trends matter more than levels</h3>
+        <p>Look at the past three to five years across two simple lines: <strong>organic vs inorganic growth</strong> (acquisitions can mask weak underlying demand), and <strong>gross and operating margins</strong>. A company growing the top line via acquisitions while margins drift down is telling you something the headline doesn't.</p>
+
+        <h3 class="section-title">Different businesses, different metrics</h3>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-eyebrow">Capital-Intensive</div>
+            <h5>Does it create or destroy value?</h5>
+            <p>Check ROIC vs WACC. If ROIC &gt; WACC, every dollar invested earns more than it cost. Compare with competitors. Big ROIC gaps explain big valuation gaps.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">SaaS / Software</div>
+            <h5>Retention is the engine</h5>
+            <p>Net Revenue Retention, churn, CAC, LTV, Rule of 40 (growth + margin ≥ 40%). Revenue growth alone misleads if churn is high.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Project Businesses</div>
+            <h5>Compare project economics</h5>
+            <p>Fiscal-year numbers obscure project-level performance. If the firm discloses it, compare on project margins and backlog quality.</p>
+          </div>
+        </div>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-03')" aria-label="Play ROIC audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Listen · The one-dollar test</div>
+            <div class="audio-title">ROIC vs WACC in plain English</div>
+            <div class="audio-duration">~2:30</div>
+          </div>
+          <audio id="audio-03" src="audio/03-roic.mp3" preload="none"></audio>
+        </div>
+
+        <h3 class="section-title">The one-dollar test (ROIC vs WACC)</h3>
+        <p>A business creates value when each dollar it invests becomes worth more than a dollar. That's the test. Two metrics make it concrete:</p>
+        <ul class="bullets">
+          <li><strong>ROIC</strong> (return on invested capital) is what the business actually earns on the capital it has put to work.</li>
+          <li><strong>WACC</strong> (weighted average cost of capital) is what that capital costs, blending debt and equity.</li>
+        </ul>
+        <p>When ROIC is above WACC, the business creates value as it grows. When they're equal, growth adds nothing. When ROIC is below WACC, growth actually destroys value. The treadmill analogy is useful: you can speed it up, but if it's pointed the wrong way, you're going backwards faster.</p>
+
+        <div class="roic-viz">
+          <h4 class="sub-title" style="margin-top:0">Three businesses, same $10,000 invested</h4>
+          <p style="font-size: 0.92rem; margin-bottom: 0">Each invests $10,000. Cost of capital is 8%. The cash flow they generate determines what that investment is actually worth.</p>
+          <div class="roic-scenarios">
+            <div class="roic-scenario destroy">
+              <div class="roic-cf">CF = $500/yr</div>
+              <div class="roic-result">$6,250</div>
+              <div class="roic-label">Value destroyed</div>
+              <p style="font-size:0.82rem;margin-top:0.8rem;color:var(--ink-soft)">ROIC = 5%, below the 8% cost of capital. Each dollar of investment becomes worth 62.5 cents.</p>
+            </div>
+            <div class="roic-scenario neutral">
+              <div class="roic-cf">CF = $800/yr</div>
+              <div class="roic-result">$10,000</div>
+              <div class="roic-label">Value neutral</div>
+              <p style="font-size:0.82rem;margin-top:0.8rem;color:var(--ink-soft)">ROIC = 8%, exactly the cost of capital. Growth adds nothing here. The treadmill is on, going nowhere.</p>
+            </div>
+            <div class="roic-scenario create">
+              <div class="roic-cf">CF = $1,100/yr</div>
+              <div class="roic-result">$13,750</div>
+              <div class="roic-label">Value created</div>
+              <p style="font-size:0.82rem;margin-top:0.8rem;color:var(--ink-soft)">ROIC = 11%, above the 8% cost of capital. The faster this business grows, the more value it builds.</p>
+            </div>
+          </div>
+        </div>
+
+        <p>This is the single most important fundamental check for a capital-intensive business. A high-ROIC, growing business is a compounding machine. A low-ROIC business growing fast is destroying capital while the headline still looks impressive.</p>
+
+        <h3 class="section-title">Watch for distortions</h3>
+        <p>Reported numbers can lie temporarily. Strip out currency translation effects (especially relevant for European firms reporting in USD), one-off restructuring charges, lawsuit settlements, and large M&amp;A. For example ON Holdings in 2025 is a good example: It reported net income fell year on year despite 30% revenue growth, almost entirely because of a CHF 173m FX revaluation loss.</p>
+
+      </section>
+
+      <!-- CHAPTER 03: VALUATION -->
+      <section class="chapter" id="valuation">
+        <div class="chapter-header">
+          <div class="label">
+            <span class="num">03 · VALUATION</span>
+            <span class="label-line"></span>
+          </div>
+          <h2>The right price is what you'll pay for it</h2>
+          <p class="lede">There is no mathematically correct price for a business. In 15 years as an investment banker I saw the same asset attract bids ranging from one times to ten times what others offered. Absolute valuation is a difficult exercise. <em>Relative</em> valuation, cross-checked with two or three other techniques, is what reveals the gap.</p>
+        </div>
+
+        <h3 class="section-title">Three lenses, one decision</h3>
+        <p>I use three lenses together. Each one catches a different kind of mispricing.</p>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-eyebrow">Lens 01</div>
+            <h5>Valuation multiples</h5>
+            <p>How does the price compare with similar businesses today. Pick the right multiple for the industry. Never rely on just one.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Lens 02</div>
+            <h5>Sum of the parts</h5>
+            <p>Value each segment of a multi-business firm against its own peer group. Reveals hidden value or hidden weakness.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Lens 03</div>
+            <h5>Implied perpetual growth</h5>
+            <p>Reverse the DCF. Ask what growth rate the current price assumes. Compare it with what the business actually delivers.</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">Lens 01 · Valuation multiples</h3>
+        <p>Multiples are the most common comparison tool because they collapse a lot of information into a single number. The trap is picking the wrong one. <strong>P/E</strong> is the default and works for most consumer and industrial businesses. It breaks down for real estate, mining, or asset-heavy financials where the asset base matters more than current earnings. There you want <strong>price-to-book</strong> or <strong>price-to-cash-flow</strong>.</p>
+        <p>Always use at least two. P/E plus EV/EBITDA. Or P/B plus dividend yield. A divergence between two multiples is itself a signal worth investigating.</p>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-04')" aria-label="Play SOTP DELL audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Case study · DELL</div>
+            <div class="audio-title">Sum of the parts: how DELL was hiding a +76% gap in plain sight</div>
+            <div class="audio-duration">~3:30</div>
+          </div>
+          <audio id="audio-04" src="audio/04-sotp-dell.mp3" preload="none"></audio>
+        </div>
+
+        <h3 class="section-title">Lens 02 · Sum of the parts</h3>
+        <p>Very few businesses are pure plays. Most operate in several markets with different competitors and different economics. Companies disclose this in the segment notes of their 10-K (they aren't obliged to, but most do). When the segments look very different from each other, valuing the whole company against a single peer group creates a distortion.</p>
+        <p>Sum of the parts fixes that. You value each segment against its own appropriate peer group, then add them up. It's the technique activist funds use to argue for spin-offs, because the parts often add up to more than the whole.</p>
+
+        <div class="case-study">
+          <div class="case-label">Worked example · DELL Technologies · Feb 2026</div>
+          <h4>Two businesses, one wrapper</h4>
+          <p>DELL reports two segments. <strong>CSG</strong> (Client Solutions Group) is the consumer side: personal computers, accessories, low growth, low margin. Its closest peer is HP. <strong>ISG</strong> (Infrastructure Solutions Group) is the B2B side: servers, storage, networking, growing fast on the back of AI data centre build-out, with healthier margins. Its peers are enterprise infrastructure players like Cisco, IBM, NetApp.</p>
+          <p>The market values DELL as a single block, which means the high-margin ISG business is dragged down by the lower-quality CSG comp. Valuing each segment against its own peer group tells a different story.</p>
+          <div class="case-stats">
+            <div class="case-stat">
+              <div class="num">$117</div>
+              <div class="lbl">Market price (Feb 2026)</div>
+            </div>
+            <div class="case-stat">
+              <div class="num">$205</div>
+              <div class="lbl">SOTP implied price</div>
+            </div>
+            <div class="case-stat">
+              <div class="num">+76%</div>
+              <div class="lbl">Upside revealed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sotp-block">
+          <div class="sotp-title">DELL Sum of the Parts Valuation</div>
+          <div class="sotp-sub">Enterprise Value in USD millions · ISG valued at enterprise peer multiples, CSG at HP-style multiples</div>
+          <div class="sotp-chart-wrap">
+            <canvas id="sotp-chart"></canvas>
+          </div>
+          <p class="note" style="margin-top:1rem">Reading left to right: ISG segment alone would be worth $125bn against enterprise infrastructure peers. CSG segment alone adds $28bn. Together: $153bn implied enterprise value. The current market values DELL at $96bn. The $57bn gap is the premium the market is missing by valuing both segments under one multiple.</p>
+        </div>
+
+        <p>The mechanics behind the chart: DELL trades at roughly 8.8x EV/EBITDA on a consolidated basis. The enterprise infrastructure peer median is around 11.5x. HP trades closer to 6x. Applying segment-appropriate multiples to ISG and CSG separately gives a fair enterprise value 58% above where DELL trades. Convert that back to share price and you get $205 versus the market's $117.</p>
+        <p>This is the kind of structural mispricing that activist funds chase, and one of three valuation arguments that supported the bullish DELL thesis in early 2026.</p>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-05')" aria-label="Play perpetual growth audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Listen · The reverse DCF</div>
+            <div class="audio-title">What growth rate is the market pricing in?</div>
+            <div class="audio-duration">~2:30</div>
+          </div>
+          <audio id="audio-05" src="audio/05-reverse-dcf.mp3" preload="none"></audio>
+        </div>
+
+        <h3 class="section-title">Lens 03 · Implied perpetual growth rate</h3>
+        <p>A standard DCF projects every line item out for ten years, picks a terminal growth rate, and spits out a price. It's a precise-looking exercise built on dozens of guesses. I don't use it that way.</p>
+        <p>The better use of cash flow modelling is to <em>reverse</em> it. Start from the price the market is currently paying. Hold the cost of capital constant. Solve for the perpetual growth rate that justifies that price. That single number tells you what the market is implicitly assuming about the future.</p>
+
+        <p style="font-family:'IBM Plex Mono', monospace; font-size:0.95rem; background:var(--cream); padding:1.2rem 1.5rem; border-left:3px solid var(--gold); margin:1.5rem 0;">
+          Enterprise Value  =  NOPAT × (1 + g)  /  (WACC − g)<br>
+          <span style="font-family:'IBM Plex Sans'; font-size:0.82rem; color:var(--muted); display:block; margin-top:0.5rem;">Gordon growth model · solving for g gives the market's implied perpetual growth rate</span>
+        </p>
+
+        <p>Once you have <em>g</em>, compare it with reality. If the implied growth rate is below long-term GDP growth (3 to 4%) and the business is healthy and growing at least at the industry rate, that's a strong positive value gap. If the implied rate is well above what any business has sustained in perpetuity, that's a strong negative gap.</p>
+
+        <div class="case-study">
+          <div class="case-label">Worked example · On Holding (ONON) · April 2026</div>
+          <h4>What growth is ON's price assuming?</h4>
+          <p>At $38 per share, ONON traded at an enterprise value of roughly $13.1bn. The business generated about $409m of NOPAT (operating profit after tax) in FY2025. Apply a 10% cost of capital. Solve the Gordon growth formula for <em>g</em>.</p>
+          <p>The answer comes out at around <strong>6.7%</strong>. That's the perpetual growth rate the market is pricing in. Roughly three percentage points above nominal GDP. Demanding for any business, but not blue-sky. It implies the market is applying a moderate discount for execution risk rather than betting on a flawless scaling story.</p>
+        </div>
+
+        <div class="dcf-tool">
+          <div class="dcf-tool-title">Reverse DCF · ONON</div>
+          <div class="dcf-tool-sub">Drag the perpetual growth rate slider to see what enterprise value and share price the market would justify. Compare with the actual price of $38.</div>
+
+          <div class="dcf-inputs">
+            <div class="dcf-input">
+              <label>NOPAT (FY25)</label>
+              <div class="val">$409m</div>
+            </div>
+            <div class="dcf-input">
+              <label>WACC</label>
+              <div class="val">10.0%</div>
+            </div>
+            <div class="dcf-input">
+              <label>Shares outstanding</label>
+              <div class="val">325m</div>
+            </div>
+          </div>
+
+          <div class="dcf-slider-wrap">
+            <label>
+              <span>Perpetual growth rate · g</span>
+              <span class="slider-val"><span id="dcf-g">6.7</span>%</span>
+            </label>
+            <input type="range" id="dcf-slider" min="0" max="9.5" step="0.1" value="6.7">
+          </div>
+
+          <div class="dcf-output">
+            <div class="dcf-output-item">
+              <div class="label">Implied Enterprise Value</div>
+              <div class="value">$<span id="dcf-ev">13.2</span>bn</div>
+              <div class="delta" id="dcf-ev-delta">vs market: in line</div>
+            </div>
+            <div class="dcf-output-item">
+              <div class="label">Implied Share Price</div>
+              <div class="value">$<span id="dcf-price">38</span></div>
+              <div class="delta" id="dcf-price-delta">vs $38 market: in line</div>
+            </div>
+          </div>
+
+          <div class="gauge-wrap" style="margin-top:2.5rem">
+            <div class="gauge-zones">
+              <span class="z-pos">Positive gap</span>
+              <span class="z-fair">Fair</span>
+              <span class="z-neg">Negative gap</span>
+            </div>
+            <div class="gauge-pointer" id="gauge-pointer" style="left:67%">
+              <div class="gauge-tip" id="gauge-tip">6.7%</div>
+            </div>
+            <div class="gauge-labels">
+              <span>0%</span>
+              <span>3%</span>
+              <span>6%</span>
+              <span>9%+</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:2.5rem">Read the gauge like this. Below 3%, the market is pricing growth slower than the economy, which for a healthy growing business signals a strong positive gap. Between 3% and 6% is fair territory for most quality compounders. Above 6%, the price is leaning on aggressive assumptions and the business has to deliver to hold its multiple. Above 9%, you're in pure-narrative pricing.</p>
+
+        <p>The lens is most useful when you cross-check it. ONON's reverse DCF at 6.7% matches what its peer-multiple analysis suggests (slightly cheap on growth-adjusted P/E). Two independent lenses agreeing gives you confidence. Two lenses disagreeing is itself useful — it tells you to dig deeper before committing.</p>
+
+      </section>
+
+      <!-- CHAPTER 04: TIMING -->
+      <section class="chapter" id="timing">
+        <div class="chapter-header">
+          <div class="label">
+            <span class="num">04 · VALUE GAPS &amp; TIMING</span>
+            <span class="label-line"></span>
+          </div>
+          <h2>The gap is half the trade</h2>
+          <p class="lede">Finding the gap is necessary but not sufficient. Options have an expiry date. A great thesis at the wrong moment is a losing trade. Three timing indicators help me decide whether the window is open.</p>
+        </div>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-06')" aria-label="Play timing audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Listen · Timing the entry</div>
+            <div class="audio-title">Why three signals beat one</div>
+            <div class="audio-duration">~2:00</div>
+          </div>
+          <audio id="audio-06" src="audio/06-timing.mp3" preload="none"></audio>
+        </div>
+
+        <div class="timing-grid">
+          <div class="timing-card">
+            <div class="timing-num">SIGNAL 01</div>
+            <h5>Momentum</h5>
+            <p>Is the stock setting up or rolling over? Three indicators I track:</p>
+            <ul class="timing-list">
+              <li><span class="key">RSI</span> — overbought above 70, oversold below 30</li>
+              <li><span class="key">Stock vs 50DMA</span> — % distance from the 50-day moving average</li>
+              <li><span class="key">5-day momentum</span> — short-term direction</li>
+            </ul>
+          </div>
+          <div class="timing-card">
+            <div class="timing-num">SIGNAL 02</div>
+            <h5>Sentiment</h5>
+            <p>What is the market actually thinking about this name right now?</p>
+            <ul class="timing-list">
+              <li><span class="key">X / social</span> — Grok summaries of recent chatter</li>
+              <li><span class="key">Analyst ratings</span> — direction of revisions matters more than the level</li>
+              <li><span class="key">IBKR sentiment</span> — built-in tools in the trading platform</li>
+            </ul>
+          </div>
+          <div class="timing-card">
+            <div class="timing-num">SIGNAL 03</div>
+            <h5>Insider trading</h5>
+            <p>Management putting their own cash in is one of the cleanest signals there is.</p>
+            <ul class="timing-list">
+              <li><span class="key">Insider buys</span> — statistically meaningful for positive gaps</li>
+              <li><span class="key">Insider sells</span> — noisy, often tax or diversification, less useful</li>
+              <li><span class="key">Buy cluster</span> — multiple insiders buying in the same window is rare and powerful</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-title">No timing signals = no trade</h3>
+        <p>The discipline here is the same as in the rest of the framework. If the gap is there but the timing signals are all negative, you don't force the trade. Options decay every day. Paying time premium for a trade that's not yet ready is one of the most common ways retail traders bleed capital.</p>
+        <p>Walking away costs nothing. The DELL case in the project files is a good example: the gap was clear, but options volatility was elevated ahead of earnings and bid-ask spreads had widened. I stood down and waited. Volatility eventually normalised and the entry became cleaner.</p>
+
+      </section>
+
+      <!-- CHAPTER 05: OPTIONS -->
+      <section class="chapter" id="options">
+        <div class="chapter-header">
+          <div class="label">
+            <span class="num">05 · OPTIONS STRATEGIES</span>
+            <span class="label-line"></span>
+          </div>
+          <h2>Capture the gap, cap the risk</h2>
+          <p class="lede">Once the gap is identified and the timing signals are green, the final question is structure. The cleanest expression is a bi-directional spread: capped upside, capped downside, known maximum loss before you enter. Long call bull spreads for positive gaps, long put bear spreads for negative gaps. The trade is closed before expiry, so realised P&amp;L is driven by the spread's mark-to-market value on the day you exit, not by where the stock sits at expiry.</p>
+        </div>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-07')" aria-label="Play options audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Listen · Spreads in plain English</div>
+            <div class="audio-title">Spreads, and why we exit before expiry</div>
+            <div class="audio-duration">~3:00</div>
+          </div>
+          <audio id="audio-07" src="audio/07-options-spreads.mp3" preload="none"></audio>
+        </div>
+
+        <h3 class="section-title">Bull call spread (for positive value gaps)</h3>
+        <p>You buy a call at a lower strike. You sell a call at a higher strike. Same expiry. The premium you pay on the lower call is partly offset by the premium you collect on the higher one. Net debit at entry equals your maximum theoretical loss. Spread width minus debit equals the maximum theoretical gain.</p>
+        <p>This is the trade I use for positive value gaps where I expect the stock to rerate toward fair value over the next two to three months.</p>
+
+        <blockquote class="callout">
+          We do not hold the spread to expiry. The plan is to exit when the thesis plays out, well before the options expire. Realised P&amp;L is driven by the spread's mark-to-market value on the day you close the trade, not by where the stock sits at expiry.
+        </blockquote>
+
+        <p>The chart below shows the at-expiry payoff envelope. Think of it as the theoretical floor and ceiling. In practice, the trade is closed earlier, somewhere along the path between those bounds. Drag the strikes to see how the envelope changes.</p>
+
+        <div class="options-tool">
+          <div class="options-tool-title">Bull Call Spread · At Expiry vs Prior to Expiration</div>
+          <div class="options-tool-sub">Stock at $100 today. Solid line is the at-expiry payoff. Dashed red line is the mark-to-market P&amp;L 30 days before expiry, assuming 30% implied volatility. Realised exits typically land on the dashed line, not the solid one.</div>
+
+          <div class="options-controls">
+            <div class="dcf-slider-wrap">
+              <label><span>Long call strike</span><span class="slider-val">$<span id="bcs-k1">100</span></span></label>
+              <input type="range" id="bcs-k1-slider" min="90" max="105" step="1" value="100">
+            </div>
+            <div class="dcf-slider-wrap">
+              <label><span>Short call strike</span><span class="slider-val">$<span id="bcs-k2">112</span></span></label>
+              <input type="range" id="bcs-k2-slider" min="105" max="125" step="1" value="112">
+            </div>
+            <div class="dcf-slider-wrap">
+              <label><span>Net debit paid</span><span class="slider-val">$<span id="bcs-debit">4.80</span></span></label>
+              <input type="range" id="bcs-debit-slider" min="1" max="10" step="0.1" value="4.8">
+            </div>
+          </div>
+
+          <div class="options-chart-wrap">
+            <canvas id="bcs-chart"></canvas>
+          </div>
+
+          <div class="options-summary">
+            <div class="opt-summary-item">
+              <div class="opt-label">Max Loss (theoretical)</div>
+              <div class="opt-value negative" id="bcs-maxloss">−$4.80</div>
+            </div>
+            <div class="opt-summary-item">
+              <div class="opt-label">Break-even at expiry</div>
+              <div class="opt-value" id="bcs-be">$104.80</div>
+            </div>
+            <div class="opt-summary-item">
+              <div class="opt-label">Max Profit (theoretical)</div>
+              <div class="opt-value positive" id="bcs-maxprofit">+$7.20</div>
+            </div>
+            <div class="opt-summary-item">
+              <div class="opt-label">Risk / Reward</div>
+              <div class="opt-value" id="bcs-rr">1 : 1.50</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trade Lifecycle Visual -->
+        <div class="lifecycle">
+          <div class="lifecycle-header">
+            <div class="lifecycle-title">A real trade lifecycle</div>
+            <div class="lifecycle-sub">Same 100 / 112 spread, $4.80 debit. Stock rerates from $100 to $112 over six weeks. Trade closed at the target, 45 days before expiry.</div>
+          </div>
+
+          <div class="lifecycle-timeline">
+            <div class="lifecycle-step">
+              <div class="step-day">Day 0</div>
+              <div class="step-label">ENTRY</div>
+              <div class="step-stock">Stock $100</div>
+              <div class="step-spread">Pay $4.80 net debit</div>
+            </div>
+            <div class="lifecycle-connector"></div>
+            <div class="lifecycle-step">
+              <div class="step-day">Day 30</div>
+              <div class="step-label">MID-LIFE</div>
+              <div class="step-stock">Stock $107</div>
+              <div class="step-spread">Spread MTM ~$6.50</div>
+            </div>
+            <div class="lifecycle-connector"></div>
+            <div class="lifecycle-step is-exit">
+              <div class="step-day">Day 45</div>
+              <div class="step-label">EXIT</div>
+              <div class="step-stock">Stock $112</div>
+              <div class="step-spread">Sell for ~$8.50</div>
+            </div>
+          </div>
+
+          <div class="lifecycle-outcome">
+            <div class="outcome-block">
+              <span class="outcome-label">Realised P&amp;L</span>
+              <span class="outcome-value positive">+$3.70 per share</span>
+            </div>
+            <div class="outcome-note">
+              Roughly 51% of theoretical max profit ($7.20), locked in 45 days before expiry. The framework is built to harvest the bulk of the move, not the last cent. The same logic applies, inverted, to the bear put spread below.
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Bear put spread (for negative value gaps)</h3>
+        <p>Mirror image. You buy a put at a higher strike. You sell a put at a lower strike. Net debit is the maximum theoretical loss. Spread width minus debit is the maximum theoretical gain. This is how I express a negative value gap thesis, a business priced for perfection where the market has not yet adjusted to weaker fundamentals.</p>
+        <p>Same exit logic as the bull call spread. Close the trade on its mark-to-market value when the thesis plays out, not at expiry.</p>
+
+        <div class="options-tool">
+          <div class="options-tool-title">Bear Put Spread · At Expiry vs Prior to Expiration</div>
+          <div class="options-tool-sub">Stock at $100 today. Solid line is the at-expiry payoff as the stock falls toward the lower strike. Dashed red line is the mark-to-market P&amp;L 30 days before expiry, assuming 30% implied volatility.</div>
+
+          <div class="options-controls">
+            <div class="dcf-slider-wrap">
+              <label><span>Long put strike</span><span class="slider-val">$<span id="bps-k1">100</span></span></label>
+              <input type="range" id="bps-k1-slider" min="95" max="110" step="1" value="100">
+            </div>
+            <div class="dcf-slider-wrap">
+              <label><span>Short put strike</span><span class="slider-val">$<span id="bps-k2">88</span></span></label>
+              <input type="range" id="bps-k2-slider" min="75" max="95" step="1" value="88">
+            </div>
+            <div class="dcf-slider-wrap">
+              <label><span>Net debit paid</span><span class="slider-val">$<span id="bps-debit">4.50</span></span></label>
+              <input type="range" id="bps-debit-slider" min="1" max="10" step="0.1" value="4.5">
+            </div>
+          </div>
+
+          <div class="options-chart-wrap">
+            <canvas id="bps-chart"></canvas>
+          </div>
+
+          <div class="options-summary">
+            <div class="opt-summary-item">
+              <div class="opt-label">Max Loss (theoretical)</div>
+              <div class="opt-value negative" id="bps-maxloss">−$4.50</div>
+            </div>
+            <div class="opt-summary-item">
+              <div class="opt-label">Break-even at expiry</div>
+              <div class="opt-value" id="bps-be">$95.50</div>
+            </div>
+            <div class="opt-summary-item">
+              <div class="opt-label">Max Profit (theoretical)</div>
+              <div class="opt-value positive" id="bps-maxprofit">+$7.50</div>
+            </div>
+            <div class="opt-summary-item">
+              <div class="opt-label">Risk / Reward</div>
+              <div class="opt-value" id="bps-rr">1 : 1.67</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">When to exit</h3>
+        <p>Four exit triggers govern every spread. Whichever fires first ends the trade. The point is to take the trade off the table when one of these conditions is met, not to wait for expiry.</p>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-eyebrow">Trigger 01</div>
+            <h5>Target reached</h5>
+            <p>The underlying hits your thesis target price. Close the spread at its mark-to-market value. This is the cleanest exit.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Trigger 02</div>
+            <h5>50% of max profit</h5>
+            <p>The spread's mark-to-market value reaches roughly half of the theoretical max profit. Lock it in. The marginal reward for waiting is small relative to the risk.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Trigger 03</div>
+            <h5>Thesis breaks</h5>
+            <p>The catalyst fails, the fundamentals shift, or the invalidation level prints. Close the trade regardless of P&amp;L. Discipline beats hope.</p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Trigger 04</div>
+            <h5>10 to 15 days to expiry</h5>
+            <p>Time decay accelerates sharply inside the final two weeks. Exit before that window, even at a partial loss. The position becomes too sensitive to short-term noise.</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">Three checks before clicking buy</h3>
+        <p>Before placing any spread, three execution parameters need to pass. None of them are negotiable.</p>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-eyebrow">Check 01</div>
+            <h5>Open Interest</h5>
+            <p>How many contracts are outstanding at this strike. Low open interest means low liquidity, wide bid-ask, and slippage on entry and exit. <strong>Aim for OI &gt; 500 per leg.</strong></p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Check 02</div>
+            <h5>Implied Volatility</h5>
+            <p>IV is the market's expectation of how much the stock will move. High IV makes options expensive. Low IV makes them cheap. <strong>Buy spreads when IV Rank is low. Sell premium when it's high.</strong></p>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Check 03</div>
+            <h5>Net Delta</h5>
+            <p>Delta is how much the spread moves for a $1 move in the underlying. <strong>Target 0.15 to 0.40 net delta</strong> for a balanced directional trade. Too low and you need a huge move to profit.</p>
+          </div>
+        </div>
+
+        <p>These three sit alongside a written thesis, a defined catalyst, an invalidation level, and a position size that caps your loss at no more than a few percent of trading capital. The execution guide in the FVI library goes through each in detail.</p>
+
+      </section>
+
+      <!-- CHAPTER 06: WRAP-UP -->
+      <section class="chapter" id="wrap">
+        <div class="chapter-header">
+          <div class="label">
+            <span class="num">06 · PUTTING IT TOGETHER</span>
+            <span class="label-line"></span>
+          </div>
+          <h2>The framework, end to end</h2>
+          <p class="lede">You now have the five steps. The point of the framework is that each step has a gate. You don't move to the next step until the current one passes. That's the discipline that turns a good thesis into a clean trade.</p>
+        </div>
+
+        <div class="audio-block">
+          <button class="audio-play" onclick="toggleAudio('audio-08')" aria-label="Play wrap audio">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </button>
+          <div class="audio-meta">
+            <div class="audio-label">Listen · Wrap up</div>
+            <div class="audio-title">From here, what to read and practise next</div>
+            <div class="audio-duration">~2:00</div>
+          </div>
+          <audio id="audio-08" src="audio/08-wrap.mp3" preload="none"></audio>
+        </div>
+
+        <h3 class="section-title">The framework recap</h3>
+
+        <table class="data-table">
+          <thead><tr><th>Step</th><th>Job</th><th>Gate to clear</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01 · Market</strong></td><td>Understand the business and its value chain position</td><td>You can explain in plain English what they sell, to whom, and why</td></tr>
+            <tr><td><strong>02 · Fundamentals</strong></td><td>Pick the right metrics for the business type</td><td>ROIC &gt; WACC (capital-intensive) or healthy retention/Rule of 40 (SaaS)</td></tr>
+            <tr><td><strong>03 · Valuation</strong></td><td>Apply at least two of three lenses</td><td>At least two lenses agree on the direction of the gap</td></tr>
+            <tr><td><strong>04 · Timing</strong></td><td>Read momentum, sentiment, insider activity</td><td>At least two of three signals support the entry</td></tr>
+            <tr><td><strong>05 · Options</strong></td><td>Pick the right spread, check OI / IV / delta</td><td>All three execution checks pass and max loss is sized correctly</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="section-title">Common pitfalls</h3>
+        <ul class="bullets">
+          <li><strong>Skipping value chain analysis.</strong> If you don't know where in the chain the business sits, you'll pick the wrong peers and the wrong metrics.</li>
+          <li><strong>Relying on one valuation lens.</strong> Single-lens analysis catches one kind of mispricing. Three-lens analysis catches more and protects you from false positives.</li>
+          <li><strong>Trading before timing signals confirm.</strong> A great thesis at the wrong moment is a losing trade. Options decay every day.</li>
+          <li><strong>Forcing illiquid strikes.</strong> Low open interest means wide spreads. Wide spreads mean you give back 10%+ of the trade to market makers before the underlying moves.</li>
+          <li><strong>Sizing too big.</strong> No single trade should risk more than a few percent of trading capital. Sizing is what keeps you in the game across losing streaks.</li>
+        </ul>
+
+        <h3 class="section-title">Where to go from here</h3>
+        <p>The case studies in the Flow Value Investing library work through the framework end to end on real names. DELL, ONON, DECK, CRWD, and others. Each one shows the gap analysis, the timing decision, and the options trade or the decision to stand down.</p>
+        <p>The Option Strategy Execution Guide goes deeper on the mechanics of strikes, expiry selection, IV regime adjustments, and the go/no-go checklist before placing the order.</p>
+
+        <blockquote class="callout">
+          Practice is the strategy. If you cannot do it consistently, it is not your strategy.
+          <cite>Flow in Practice</cite>
+        </blockquote>
+
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="gold-line"></div>
+        <h4>Flow Value Investing</h4>
+        <p>Skin in the game. No hype. Clean execution.</p>
+        <div class="footer-links">
+          <a href="https://flowinpractice.substack.com" target="_blank">Substack</a>
+          <a href="https://flowinpractice.podia.com" target="_blank">Retreats</a>
+          <a href="mailto:flowinpractice@proton.me">Contact</a>
+        </div>
+        <p class="footer-disclaimer">This course is educational. It is not investment advice. Past performance does not guarantee future results. Conduct your own research and consult with a financial advisor before making investment decisions.</p>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+/* ===========================
+   Chapter nav scroll spy
+   =========================== */
+const sections = document.querySelectorAll('.chapter, .hero');
+const navLinks = document.querySelectorAll('#chapter-nav a');
+const progressFill = document.getElementById('progress-fill');
+
+function updateActiveNav() {
+  const scrollPos = window.scrollY + 200;
+  let activeId = 'welcome';
+  sections.forEach(section => {
+    if (section.offsetTop <= scrollPos) {
+      const id = section.id === 'welcome' ? 'welcome' : section.id;
+      activeId = id === 'welcome-content' ? 'welcome' : id;
+    }
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.dataset.section === activeId);
+  });
+
+  // Progress
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+  progressFill.style.width = progress + '%';
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+
+// Close mobile sidebar on link click
+navLinks.forEach(a => a.addEventListener('click', () => {
+  document.querySelector('.sidebar').classList.remove('open');
+}));
+
+/* ===========================
+   Audio playback
+   =========================== */
+let currentAudio = null;
+function toggleAudio(audioId) {
+  const audio = document.getElementById(audioId);
+  if (!audio) return;
+  if (currentAudio && currentAudio !== audio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    updatePlayButton(currentAudio.id, false);
+  }
+  if (audio.paused) {
+    audio.play().catch(err => {
+      console.log('Audio not available yet:', err);
+      alert('Audio file not yet uploaded. Add files to /public/audio/ folder.');
+    });
+    updatePlayButton(audioId, true);
+    currentAudio = audio;
+  } else {
+    audio.pause();
+    updatePlayButton(audioId, false);
+  }
+  audio.onended = () => updatePlayButton(audioId, false);
+}
+function updatePlayButton(audioId, playing) {
+  const btn = document.querySelector(`button[onclick*="${audioId}"]`);
+  if (!btn) return;
+  btn.innerHTML = playing
+    ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5z"/></svg>';
+}
+
+/* ===========================
+   Semiconductor value chain
+   =========================== */
+const vcSteps = document.querySelectorAll('.vc-step');
+const vcDetail = document.getElementById('vc-detail');
+const vcData = {
+  design: {
+    title: 'Design & IP',
+    companies: 'ARM · Nvidia · AMD · Qualcomm · Broadcom · Synopsys (IP)',
+    text: 'The architecture of the chip itself. Fabless designers and IP licensors. Very high gross margins, capital-light, but require enormous R&D spend and engineering talent. ARM licenses an instruction set used by billions of devices. Nvidia designs GPUs that TSMC manufactures.'
+  },
+  eda: {
+    title: 'EDA Tools',
+    companies: 'Synopsys · Cadence · Siemens EDA',
+    text: 'Electronic Design Automation software. The tools every chip designer uses to lay out, simulate and verify their designs. A duopoly+1 with high switching costs. Smaller share of the value pool but extreme stickiness and 70%+ operating margins.'
+  },
+  equipment: {
+    title: 'Equipment',
+    companies: 'ASML · Applied Materials · Lam Research · Tokyo Electron · KLA',
+    text: 'The machines that actually make the chips. ASML\'s EUV lithography is a literal monopoly at the leading edge. This is the structural bottleneck of the industry. Without these tools, no chip below a certain node size gets made. Very high pricing power.'
+  },
+  materials: {
+    title: 'Materials',
+    companies: 'Shin-Etsu · SUMCO · Siltronic · GlobalWafers',
+    text: 'Silicon wafers, photoresists, specialty gases, and other consumables. Necessary but commoditised. Lower margins than design or equipment. Concentrated in a few Asian suppliers but lacking the pricing power of equipment vendors.'
+  },
+  fab: {
+    title: 'Foundry / Fabrication',
+    companies: 'TSMC · Samsung Foundry · GlobalFoundries · UMC · Intel Foundry',
+    text: 'The actual manufacturing of the chips. Massively capital-intensive ($20bn+ per leading-edge fab). TSMC dominates the leading edge and captures the largest share of the value pool. Very cyclical. The bet here is on cycle position, capacity utilisation, and yield ramps.'
+  },
+  atp: {
+    title: 'Assembly, Test & Packaging',
+    companies: 'ASE · Amkor · Advantest · Teradyne',
+    text: 'The back end: cutting wafers into chips, packaging them, and testing them. Historically a low-margin commoditised step, but advanced packaging (chiplets, 2.5D, 3D) is moving up the value chain as chip designs get more complex.'
+  }
+};
+vcSteps.forEach(step => {
+  step.addEventListener('click', () => activateVcStep(step.dataset.step));
+  step.addEventListener('mouseenter', () => activateVcStep(step.dataset.step));
+});
+function activateVcStep(stepKey) {
+  vcSteps.forEach(s => s.classList.toggle('active', s.dataset.step === stepKey));
+  const d = vcData[stepKey];
+  if (!d) return;
+  vcDetail.innerHTML = `
+    <h6>${d.title}</h6>
+    <div class="vc-companies">${d.companies}</div>
+    <p>${d.text}</p>
+  `;
+}
+
+/* ===========================
+   SOTP Waterfall Chart (DELL)
+   =========================== */
+const sotpCtx = document.getElementById('sotp-chart');
+if (sotpCtx) {
+  // Values from DELL case study (USDm):
+  // ISG Standalone: 125,360 | CSG Standalone: 27,540 | SOTP EV: 152,900 | Current EV: 96,440 | Premium: 56,460
+  const baseColor = '#0e1a2c';
+  const accentColor = '#b8853a';
+  const greenColor = '#3d6b4a';
+  const greyColor = '#c9c3b1';
+
+  // Waterfall: ISG, CSG, SOTP total, premium delta (down), Current EV
+  // We render as floating bars
+  const data = {
+    labels: ['ISG\nStandalone', 'CSG\nStandalone', 'Sum of\nParts EV', 'Premium\nto Current', 'Current EV'],
+    datasets: [{
+      label: 'EV (USDm)',
+      data: [
+        [0, 125360],          // ISG bar
+        [125360, 152900],     // CSG bar stacked on top
+        [0, 152900],          // Total SOTP
+        [96440, 152900],      // Premium gap (green floating)
+        [0, 96440]            // Current EV
+      ],
+      backgroundColor: [baseColor, '#1c2940', greyColor, greenColor, greyColor],
+      borderColor: ['transparent','transparent','transparent','transparent','transparent'],
+      borderWidth: 0,
+      borderRadius: 2,
+      barPercentage: 0.65
+    }]
+  };
+
+  new Chart(sotpCtx, {
+    type: 'bar',
+    data: data,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0e1a2c',
+          titleFont: { family: 'IBM Plex Sans', size: 12, weight: 600 },
+          bodyFont: { family: 'IBM Plex Mono', size: 12 },
+          padding: 12,
+          callbacks: {
+            label: function(ctx) {
+              const val = ctx.raw[1] - ctx.raw[0];
+              return '$' + val.toLocaleString() + 'm';
+            },
+            title: function(ctx) {
+              return ctx[0].label.replace('\n', ' ');
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            font: { family: 'IBM Plex Mono', size: 11 },
+            color: '#8b8378',
+            callback: function(value) { return '$' + (value/1000) + 'bn'; }
+          },
+          grid: { color: '#ebe5d3' },
+          border: { display: false }
+        },
+        x: {
+          ticks: {
+            font: { family: 'IBM Plex Sans', size: 11, weight: 500 },
+            color: '#1a1f2e'
+          },
+          grid: { display: false },
+          border: { color: '#d9d2c0' }
+        }
+      },
+      animation: {
+        duration: 1200,
+        easing: 'easeOutQuart'
+      }
+    }
+  });
+}
+
+/* ===========================
+   Reverse DCF (ONON)
+   =========================== */
+const dcfSlider = document.getElementById('dcf-slider');
+const dcfGEl = document.getElementById('dcf-g');
+const dcfEvEl = document.getElementById('dcf-ev');
+const dcfPriceEl = document.getElementById('dcf-price');
+const dcfEvDelta = document.getElementById('dcf-ev-delta');
+const dcfPriceDelta = document.getElementById('dcf-price-delta');
+const gaugePointer = document.getElementById('gauge-pointer');
+const gaugeTip = document.getElementById('gauge-tip');
+
+const NOPAT = 409; // $m
+const WACC = 0.10;
+const SHARES = 325; // m
+const MARKET_PRICE = 38;
+const MARKET_EV = 13100; // $m
+
+function updateDcf() {
+  const g = parseFloat(dcfSlider.value) / 100;
+  // EV = NOPAT * (1+g) / (WACC - g)
+  let ev;
+  if (g >= WACC - 0.001) {
+    ev = 999999;
+  } else {
+    ev = NOPAT * (1 + g) / (WACC - g);
+  }
+  const pricePerShare = ev / SHARES;
+  const gPct = (g * 100).toFixed(1);
+
+  dcfGEl.textContent = gPct;
+  dcfEvEl.textContent = (ev / 1000).toFixed(1);
+  dcfPriceEl.textContent = Math.round(pricePerShare);
+
+  const evGap = ((ev - MARKET_EV) / MARKET_EV) * 100;
+  const priceGap = ((pricePerShare - MARKET_PRICE) / MARKET_PRICE) * 100;
+
+  if (Math.abs(evGap) < 5) {
+    dcfEvDelta.textContent = 'vs market $13.1bn: in line';
+    dcfEvDelta.className = 'delta';
+  } else if (evGap > 0) {
+    dcfEvDelta.textContent = `vs market $13.1bn: +${evGap.toFixed(0)}%`;
+    dcfEvDelta.className = 'delta positive';
+  } else {
+    dcfEvDelta.textContent = `vs market $13.1bn: ${evGap.toFixed(0)}%`;
+    dcfEvDelta.className = 'delta negative';
+  }
+
+  if (Math.abs(priceGap) < 5) {
+    dcfPriceDelta.textContent = 'vs $38 market: in line';
+    dcfPriceDelta.className = 'delta';
+  } else if (priceGap > 0) {
+    dcfPriceDelta.textContent = `vs $38 market: +${priceGap.toFixed(0)}%`;
+    dcfPriceDelta.className = 'delta positive';
+  } else {
+    dcfPriceDelta.textContent = `vs $38 market: ${priceGap.toFixed(0)}%`;
+    dcfPriceDelta.className = 'delta negative';
+  }
+
+  // Gauge: map 0-9.5% to 0-100% position
+  const gaugePos = Math.min(100, Math.max(0, (g * 100 / 9.5) * 100));
+  gaugePointer.style.left = gaugePos + '%';
+  gaugeTip.textContent = gPct + '%';
+}
+if (dcfSlider) {
+  dcfSlider.addEventListener('input', updateDcf);
+  updateDcf();
+}
+
+/* ===========================
+   Options pricing helpers
+   (shared by spread charts)
+   =========================== */
+function normCDF(x) {
+  // Abramowitz & Stegun approximation
+  const a1 =  0.254829592, a2 = -0.284496736, a3 =  1.421413741;
+  const a4 = -1.453152027, a5 =  1.061405429, p  =  0.3275911;
+  const sign = x < 0 ? -1 : 1;
+  x = Math.abs(x) / Math.sqrt(2);
+  const t = 1.0 / (1.0 + p * x);
+  const y = 1.0 - (((((a5*t + a4)*t) + a3)*t + a2)*t + a1)*t * Math.exp(-x*x);
+  return 0.5 * (1.0 + sign * y);
+}
+function bsCall(S, K, T, sigma, r) {
+  if (T <= 0) return Math.max(0, S - K);
+  const d1 = (Math.log(S/K) + (r + sigma*sigma/2) * T) / (sigma * Math.sqrt(T));
+  const d2 = d1 - sigma * Math.sqrt(T);
+  return S * normCDF(d1) - K * Math.exp(-r * T) * normCDF(d2);
+}
+function bsPut(S, K, T, sigma, r) {
+  if (T <= 0) return Math.max(0, K - S);
+  const d1 = (Math.log(S/K) + (r + sigma*sigma/2) * T) / (sigma * Math.sqrt(T));
+  const d2 = d1 - sigma * Math.sqrt(T);
+  return K * Math.exp(-r * T) * normCDF(-d2) - S * normCDF(-d1);
+}
+// Pre-expiry curve defaults: 30 days remaining, 30% IV, 4% risk-free
+const PRE_EXP_T = 30 / 365;
+const PRE_EXP_IV = 0.30;
+const PRE_EXP_R = 0.04;
+
+/* ===========================
+   Bull Call Spread
+   =========================== */
+function makeBcsChart() {
+  const ctx = document.getElementById('bcs-chart');
+  if (!ctx) return null;
+  return new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: 'P&L at Expiry',
+          data: [],
+          borderColor: '#0e1a2c',
+          backgroundColor: function(context) {
+            const chart = context.chart;
+            const {ctx, chartArea} = chart;
+            if (!chartArea) return null;
+            const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+            gradient.addColorStop(0, 'rgba(61, 107, 74, 0.22)');
+            gradient.addColorStop(0.5, 'rgba(184, 133, 58, 0.04)');
+            gradient.addColorStop(1, 'rgba(168, 81, 46, 0.22)');
+            return gradient;
+          },
+          borderWidth: 2.5,
+          fill: true,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: '#0e1a2c',
+          pointHoverBorderColor: '#fff',
+          pointHoverBorderWidth: 2,
+          tension: 0,
+          order: 2
+        },
+        {
+          label: 'P&L Prior to Expiration',
+          data: [],
+          borderColor: '#c0392b',
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          borderDash: [6, 4],
+          fill: false,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: '#c0392b',
+          pointHoverBorderColor: '#fff',
+          pointHoverBorderWidth: 2,
+          tension: 0.25,
+          order: 1
+        },
+        {
+          label: 'Break-even',
+          data: [],
+          borderColor: '#b8853a',
+          borderWidth: 1,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          fill: false,
+          order: 3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          align: 'center',
+          labels: {
+            font: { family: 'IBM Plex Sans', size: 11 },
+            color: '#1a1f2e',
+            padding: 14,
+            boxWidth: 28,
+            boxHeight: 2,
+            filter: function(item) { return item.text !== 'Break-even'; }
+          }
+        },
+        tooltip: {
+          backgroundColor: '#0e1a2c',
+          titleFont: { family: 'IBM Plex Mono', size: 12 },
+          bodyFont: { family: 'IBM Plex Mono', size: 12 },
+          padding: 10,
+          callbacks: {
+            title: function(ctx) { return 'Stock @ $' + ctx[0].label; },
+            label: function(ctx) {
+              if (ctx.dataset.label === 'Break-even') return null;
+              const v = ctx.parsed.y;
+              const tag = ctx.dataset.label === 'P&L at Expiry' ? 'Expiry' : 'Pre-expiry';
+              return tag + ': ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2);
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: {
+            font: { family: 'IBM Plex Mono', size: 11 },
+            color: '#8b8378',
+            callback: function(v) { return (v >= 0 ? '+' : '') + '$' + v; }
+          },
+          grid: { color: '#ebe5d3' },
+          border: { display: false }
+        },
+        x: {
+          title: { display: true, text: 'Stock Price', font: { family: 'IBM Plex Sans', size: 11 }, color: '#8b8378' },
+          ticks: {
+            font: { family: 'IBM Plex Mono', size: 10 },
+            color: '#8b8378',
+            maxTicksLimit: 8
+          },
+          grid: { display: false },
+          border: { color: '#d9d2c0' }
+        }
+      },
+      animation: { duration: 400 }
+    }
+  });
+}
+const bcsChart = makeBcsChart();
+
+function updateBcs() {
+  const k1 = parseFloat(document.getElementById('bcs-k1-slider').value);
+  const k2 = parseFloat(document.getElementById('bcs-k2-slider').value);
+  const debit = parseFloat(document.getElementById('bcs-debit-slider').value);
+
+  document.getElementById('bcs-k1').textContent = k1;
+  document.getElementById('bcs-k2').textContent = k2;
+  document.getElementById('bcs-debit').textContent = debit.toFixed(2);
+
+  if (k2 <= k1) {
+    document.getElementById('bcs-k2-slider').value = k1 + 1;
+    return updateBcs();
+  }
+
+  const labels = [];
+  const expiryData = [];
+  const preExpData = [];
+  const beLine = [];
+  const minS = Math.max(80, k1 - 15);
+  const maxS = k2 + 15;
+  const be = k1 + debit;
+  const maxLoss = -debit;
+  const maxProfit = (k2 - k1) - debit;
+
+  for (let s = minS; s <= maxS; s++) {
+    labels.push(s);
+    // At-expiry payoff
+    let payoff;
+    if (s <= k1) payoff = -debit;
+    else if (s >= k2) payoff = (k2 - k1) - debit;
+    else payoff = (s - k1) - debit;
+    expiryData.push(payoff);
+    // Prior-to-expiration value via Black-Scholes
+    const spreadVal = bsCall(s, k1, PRE_EXP_T, PRE_EXP_IV, PRE_EXP_R)
+                    - bsCall(s, k2, PRE_EXP_T, PRE_EXP_IV, PRE_EXP_R);
+    preExpData.push(spreadVal - debit);
+    beLine.push(0);
+  }
+
+  bcsChart.data.labels = labels;
+  bcsChart.data.datasets[0].data = expiryData;
+  bcsChart.data.datasets[1].data = preExpData;
+  bcsChart.data.datasets[2].data = beLine;
+  bcsChart.update();
+
+  document.getElementById('bcs-maxloss').textContent = '−$' + debit.toFixed(2);
+  document.getElementById('bcs-be').textContent = '$' + be.toFixed(2);
+  document.getElementById('bcs-maxprofit').textContent = '+$' + maxProfit.toFixed(2);
+  document.getElementById('bcs-rr').textContent = '1 : ' + (maxProfit / debit).toFixed(2);
+}
+['bcs-k1-slider','bcs-k2-slider','bcs-debit-slider'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateBcs);
+});
+if (bcsChart) updateBcs();
+
+/* ===========================
+   Bear Put Spread
+   =========================== */
+function makeBpsChart() {
+  const ctx = document.getElementById('bps-chart');
+  if (!ctx) return null;
+  return new Chart(ctx, {
+    type: 'line',
+    data: { labels: [], datasets: [
+      {
+        label: 'P&L at Expiry',
+        data: [],
+        borderColor: '#0e1a2c',
+        backgroundColor: function(context) {
+          const chart = context.chart;
+          const {ctx, chartArea} = chart;
+          if (!chartArea) return null;
+          const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+          gradient.addColorStop(0, 'rgba(61, 107, 74, 0.22)');
+          gradient.addColorStop(0.5, 'rgba(184, 133, 58, 0.04)');
+          gradient.addColorStop(1, 'rgba(168, 81, 46, 0.22)');
+          return gradient;
+        },
+        borderWidth: 2.5,
+        fill: true,
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        pointHoverBackgroundColor: '#0e1a2c',
+        pointHoverBorderColor: '#fff',
+        pointHoverBorderWidth: 2,
+        tension: 0,
+        order: 2
+      },
+      {
+        label: 'P&L Prior to Expiration',
+        data: [],
+        borderColor: '#c0392b',
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        borderDash: [6, 4],
+        fill: false,
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        pointHoverBackgroundColor: '#c0392b',
+        pointHoverBorderColor: '#fff',
+        pointHoverBorderWidth: 2,
+        tension: 0.25,
+        order: 1
+      },
+      {
+        label: 'Break-even',
+        data: [],
+        borderColor: '#b8853a',
+        borderWidth: 1,
+        borderDash: [4, 4],
+        pointRadius: 0,
+        fill: false,
+        order: 3
+      }
+    ] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          align: 'center',
+          labels: {
+            font: { family: 'IBM Plex Sans', size: 11 },
+            color: '#1a1f2e',
+            padding: 14,
+            boxWidth: 28,
+            boxHeight: 2,
+            filter: function(item) { return item.text !== 'Break-even'; }
+          }
+        },
+        tooltip: {
+          backgroundColor: '#0e1a2c',
+          titleFont: { family: 'IBM Plex Mono', size: 12 },
+          bodyFont: { family: 'IBM Plex Mono', size: 12 },
+          padding: 10,
+          callbacks: {
+            title: function(ctx) { return 'Stock @ $' + ctx[0].label; },
+            label: function(ctx) {
+              if (ctx.dataset.label === 'Break-even') return null;
+              const v = ctx.parsed.y;
+              const tag = ctx.dataset.label === 'P&L at Expiry' ? 'Expiry' : 'Pre-expiry';
+              return tag + ': ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2);
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: {
+            font: { family: 'IBM Plex Mono', size: 11 },
+            color: '#8b8378',
+            callback: function(v) { return (v >= 0 ? '+' : '') + '$' + v; }
+          },
+          grid: { color: '#ebe5d3' },
+          border: { display: false }
+        },
+        x: {
+          title: { display: true, text: 'Stock Price', font: { family: 'IBM Plex Sans', size: 11 }, color: '#8b8378' },
+          ticks: { font: { family: 'IBM Plex Mono', size: 10 }, color: '#8b8378', maxTicksLimit: 8 },
+          grid: { display: false },
+          border: { color: '#d9d2c0' }
+        }
+      },
+      animation: { duration: 400 }
+    }
+  });
+}
+const bpsChart = makeBpsChart();
+
+function updateBps() {
+  const k1 = parseFloat(document.getElementById('bps-k1-slider').value); // long higher put
+  const k2 = parseFloat(document.getElementById('bps-k2-slider').value); // short lower put
+  const debit = parseFloat(document.getElementById('bps-debit-slider').value);
+
+  document.getElementById('bps-k1').textContent = k1;
+  document.getElementById('bps-k2').textContent = k2;
+  document.getElementById('bps-debit').textContent = debit.toFixed(2);
+
+  if (k2 >= k1) {
+    document.getElementById('bps-k2-slider').value = k1 - 1;
+    return updateBps();
+  }
+
+  const labels = [];
+  const expiryData = [];
+  const preExpData = [];
+  const beLine = [];
+  const minS = Math.max(60, k2 - 15);
+  const maxS = k1 + 15;
+  const be = k1 - debit;
+  const maxProfit = (k1 - k2) - debit;
+
+  for (let s = minS; s <= maxS; s++) {
+    labels.push(s);
+    // At-expiry payoff
+    let payoff;
+    if (s >= k1) payoff = -debit;
+    else if (s <= k2) payoff = (k1 - k2) - debit;
+    else payoff = (k1 - s) - debit;
+    expiryData.push(payoff);
+    // Prior-to-expiration value via Black-Scholes (long higher put, short lower put)
+    const spreadVal = bsPut(s, k1, PRE_EXP_T, PRE_EXP_IV, PRE_EXP_R)
+                    - bsPut(s, k2, PRE_EXP_T, PRE_EXP_IV, PRE_EXP_R);
+    preExpData.push(spreadVal - debit);
+    beLine.push(0);
+  }
+
+  bpsChart.data.labels = labels;
+  bpsChart.data.datasets[0].data = expiryData;
+  bpsChart.data.datasets[1].data = preExpData;
+  bpsChart.data.datasets[2].data = beLine;
+  bpsChart.update();
+
+  document.getElementById('bps-maxloss').textContent = '−$' + debit.toFixed(2);
+  document.getElementById('bps-be').textContent = '$' + be.toFixed(2);
+  document.getElementById('bps-maxprofit').textContent = '+$' + maxProfit.toFixed(2);
+  document.getElementById('bps-rr').textContent = '1 : ' + (maxProfit / debit).toFixed(2);
+}
+['bps-k1-slider','bps-k2-slider','bps-debit-slider'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateBps);
+});
+if (bpsChart) updateBps();
+
+</script>
+
+</body>
+</html>
