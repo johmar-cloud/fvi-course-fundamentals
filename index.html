@@ -2545,8 +2545,14 @@ function makeBcsChart() {
             label: function(ctx) {
               if (ctx.dataset.label === 'Break-even') return null;
               const v = ctx.parsed.y;
-              const tag = ctx.dataset.label === 'P&L at Expiry' ? 'Expiry' : 'Pre-expiry';
-              return tag + ': ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2);
+              const debit = parseFloat(document.getElementById('bcs-debit-slider').value);
+              if (ctx.dataset.label === 'P&L at Expiry') {
+                return 'Expiry P&L: ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2);
+              } else {
+                const pct = (v / debit * 100).toFixed(1);
+                return ['Pre-expiry P&L:  ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2),
+                        'Return on capital: ' + (v >= 0 ? '+' : '') + pct + '%  (debit $' + debit.toFixed(2) + ')'];
+              }
             }
           }
         }
@@ -2722,8 +2728,14 @@ function makeBpsChart() {
             label: function(ctx) {
               if (ctx.dataset.label === 'Break-even') return null;
               const v = ctx.parsed.y;
-              const tag = ctx.dataset.label === 'P&L at Expiry' ? 'Expiry' : 'Pre-expiry';
-              return tag + ': ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2);
+              const debit = parseFloat(document.getElementById('bps-debit-slider').value);
+              if (ctx.dataset.label === 'P&L at Expiry') {
+                return 'Expiry P&L: ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2);
+              } else {
+                const pct = (v / debit * 100).toFixed(1);
+                return ['Pre-expiry P&L:  ' + (v >= 0 ? '+' : '') + '$' + v.toFixed(2),
+                        'Return on capital: ' + (v >= 0 ? '+' : '') + pct + '%  (debit $' + debit.toFixed(2) + ')'];
+              }
             }
           }
         }
